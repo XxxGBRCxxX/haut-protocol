@@ -118,16 +118,16 @@ python relay_server.py    # 境外 IP 中转
 
 ## 引用的资源与接口
 
-- [object Object]
-- [object Object]
-- [object Object]
-- [object Object]
-- [object Object]
-- [object Object]
-- [object Object]
-- [object Object]
-- [object Object]
-- [object Object]
+- [胖乖生活接口（发码 / 登录 / 店铺 / 设备）](https://userapi.qiekj.com)
+- [学习通网页登录入口](https://passport2.chaoxing.com)
+- [学习通移动端接口（活动列表 / 签到）](https://mobilelearn.chaoxing.com)
+- [闪动校园接口（run-front）](https://api.huachenjie.com/run-front)
+- [完美校园智能水电 Servlet](https://xqh5.17wanxiao.com/smartWaterAndElectricityService/SWAEServlet)
+- [河工大 AI 问答（Dify，OpenAI 兼容）](https://chat.haut.edu.cn)
+- [河工大教务系统（强智 jwglxt）](https://jwglxt.haut.edu.cn)
+- [狐友账号与护照签名入口](https://api.passport.sohu.com)
+- [狐友内容接口（圈子 / 帖子）](https://h5-ol.sns.sohu.com)
+- [open-meteo 天气接口（插件侧校园资讯，无需 key）](https://api.open-meteo.com/v1/forecast)
 
 ## 关于 Vibe Coding
 
