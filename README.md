@@ -114,7 +114,7 @@ python relay_server.py    # 境外 IP 中转
 
 本项目在设计与实现过程中参考了以下开源项目与技术资料：
 
-- [闪动校园 8.6.8 社区实现（windyxyz/shandong_school-8.6.8）](https://github.com/windyxyz/shandong_school-8.6.8)
+- [闪动校园 8.6.8 社区实现](https://github.com/windyxyz/shandong_school-8.6.8) — windyxyz/shandong_school-8.6.8
 
 感谢原作者的公开工作。
 
