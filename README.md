@@ -99,6 +99,7 @@ python relay_server.py    # 境外 IP 中转
 - [题库文件格式（tiku.bank/1 · 字段表 · 判分规则 · 最小示例）](docs/%E5%8D%8F%E8%AE%AE%E6%96%87%E6%A1%A3/09-%E9%A2%98%E5%BA%93%E6%A0%BC%E5%BC%8F.md)
 - [在线学习平台协议（智慧树 · 雨课堂 · U 校园 · iTEST）](docs/%E5%8D%8F%E8%AE%AE%E6%96%87%E6%A1%A3/10-%E5%9C%A8%E7%BA%BF%E5%AD%A6%E4%B9%A0%E5%B9%B3%E5%8F%B0.md)
 - [工大信息聚合检索协议（校内栏目 · 必应 · 公众号 · 校园墙）](docs/%E5%8D%8F%E8%AE%AE%E6%96%87%E6%A1%A3/11-%E5%B7%A5%E5%A4%A7%E4%BF%A1%E6%81%AF%E8%81%9A%E5%90%88%E6%A3%80%E7%B4%A2.md)
+- [社交平台与校园 App 接口（B 站接口合集 · 校园墙怎么摸 · 差分验签）](docs/%E5%8D%8F%E8%AE%AE%E6%96%87%E6%A1%A3/12-%E7%A4%BE%E4%BA%A4%E5%B9%B3%E5%8F%B0%E4%B8%8E%E6%A0%A1%E5%9B%ADApp%E6%8E%A5%E5%8F%A3.md)
 
 ## 参考项目
 
