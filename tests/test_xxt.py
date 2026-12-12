@@ -44,8 +44,8 @@ class CryptoTest(unittest.TestCase):
         self.assertNotIn("\n", plain)
 
     def test_fanyalogin表单(self):
-        form = xxt.fanyalogin_form("15039885824", "pw")
-        self.assertEqual(form["uname"], "15039885824")
+        form = xxt.fanyalogin_form("13800138001", "pw")
+        self.assertEqual(form["uname"], "13800138001")
         self.assertEqual(form["fid"], "-1")
         self.assertEqual(form["t"], "true")
         self.assertEqual(aes.ecb_decrypt(xxt.KEY, bytes.fromhex(form["password"])).decode(), "pw")
