@@ -107,6 +107,7 @@ python relay_server.py    # 境外 IP 中转
 - [社交平台与校园 App 接口（B 站接口合集 · 校园墙怎么摸 · 差分验签）](docs/%E5%8D%8F%E8%AE%AE%E6%96%87%E6%A1%A3/12-%E7%A4%BE%E4%BA%A4%E5%B9%B3%E5%8F%B0%E4%B8%8E%E6%A0%A1%E5%9B%ADApp%E6%8E%A5%E5%8F%A3.md)
 - [U 校园 · 单平台深挖](docs/%E5%8D%8F%E8%AE%AE%E6%96%87%E6%A1%A3/13-U%E6%A0%A1%E5%9B%AD.md)
 - [U 校园 · 实测抓包记录](docs/%E5%8D%8F%E8%AE%AE%E6%96%87%E6%A1%A3/14-U%E6%A0%A1%E5%9B%AD%E5%AE%9E%E6%B5%8B%E6%8A%93%E5%8C%85.md)
+- [校内网页与场馆预约（学工四页 · 教务模块码 · 超星收件箱与场馆）](docs/%E5%8D%8F%E8%AE%AE%E6%96%87%E6%A1%A3/15-%E6%A0%A1%E5%86%85%E7%BD%91%E9%A1%B5%E4%B8%8E%E5%9C%BA%E9%A6%86%E9%A2%84%E7%BA%A6.md)
 
 ## 参考项目
 
