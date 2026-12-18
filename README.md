@@ -6,7 +6,7 @@
 
 ## 简介
 
-校园平台与工具协议实测库，19 篇文档覆盖学习、教务、学工、快递物流与校园服务；新增 iTEST SSO 只读概览、全校空闲教室查询、短信识别取件码/出库码/外卖规则与三家外卖无免登录 API 的边界。
+校园平台与工具协议实测库，22 篇协议正文加微信小程序抓包附录，覆盖学习、教务、学工、快递物流与校园服务；2026-12-18 更新完美校园新版加密/登录/度电折算/缴费边界、工大体质监测 H5 抓包核验、趣智校园只读查询与 MOOC 公开搜索。
 
 **要点**
 
@@ -16,7 +16,7 @@
 - 认不出的错误照抄原文，绝不编一句「网络不好」糊弄
 - 取件码只存本机：协议文档写清数据格式、去重与转义，不上传任何验证码或账号
 
-## 功能（共 29 项）
+## 功能（共 32 项）
 
 ### 协议实现（6）
 
@@ -47,9 +47,9 @@
 - **原始请求探针** — raw_probe.py 完全绕开 haut_protocol，直接用 urllib 打一条请求，把每个头与 body 逐字节摊开，用来证明请求不是自己发明的一套。
 - **离线可跑** — HAUT_OFFLINE=1 只跑不联网的用例；联网那几条验的是业务层能过 WAF，而不是被兜底页挡住，两种结果分开看。
 
-### 协议文档库（8）
+### 协议文档库（14）
 
-- **19 篇协议文档** — docs/协议文档 01–19 共 19 篇：从狐友、学习通、闪动校园、完美校园、教务、在线学习到学工系统与快递取件码；每篇写清已验 / 未验、失败分类与阴性结论，账号凭证统一占位。
+- **22 篇协议文档** — docs/协议文档 01–22 共 22 篇协议正文，另有微信小程序抓包附录：涵盖狐友、学习通、闪动校园、完美校园（新版加密/登录/度电/缴费边界）、教务、在线学习、学工、快递取件码、工大体质监测、趣智校园与 MOOC；账号凭证、个人标识统一占位。
 - **U 校园深挖** — 单平台一篇：SSO cookie 鉴权、内容 AES-128-ECB 双令牌解密、答案接口、限流码 600001/600002 的冷却模型、老/新两个提交端点的请求体逐字样例，以及九个开源实现的差分表。
 - **验证标记** — 每篇标已实测、代码在用未复测、待抓包三档；待抓包的条目只是线索不是结论，照抄有风险，这个区分写在每份文档开头。
 - **平台索引与口径冲突** — 总入口按平台列包名、域名、覆盖项目与验证程度，并登记三处已知口径冲突，读之前先知道哪一份更可信、该以谁为准。
@@ -57,16 +57,16 @@
 - **抓包附录** — Charles 与 mitmproxy 的抓包环境、Android 7 以上证书要装进系统信任区或用可调试包、签名怎么复现、以及踩过的常见坑。
 - **学工系统协议** — 违纪处分、请假记录与角色切换、节假日离校与荣誉称号分别成篇，写清 CAS 会话、应用角色切换、成功码与只读白名单。
 - **快递与取件码协议** — 快递 100 查询 URL、参数、请求头、成功判据与失败分类，以及本机取件码 / 出库码的字段、转义、数量上限与去重规则。
+- **iTEST 只读概览** — 学校统一认证登录、换票后只读读取 iTEST 概览；明细、答题与提交未接。
+- **全校空闲教室** — 正方教务 cdjy_cxKxcdlb 查询表单、节次编码与回包字段，标明确待真号复核。
+- **短信识别取件码与外卖** — 短信只在本机解析，取件码/出库码、单号、外卖平台、预计时间、地点与骑手字段规则；三家外卖无免登录 API。
+- **完美校园新版登录与缴费边界** — SWAEEncryptServlet 的 AES-128-ECB、RSA-1024 交换密钥与 3DES/CBC 登录、新设备短信验证码（checkBeforeSendRegisterCode / gainMatrixCaptcha543 / registerUsersByTelAndLoginNew），以及 H5 缴费依赖官方 App/小程序注入的 outid/openId 与登录态；静态还原，未真号走通。
+- **工大体质监测 H5** — 真实小程序会话抓包核验：登录 getToken/verify/login、Cookie 会话、checkLogin 与 Report/getStudentScore；覆盖成绩字段、状态码与总分浮点显示；未用真实密码单独验证登录表单。
+- **趣智校园与 MOOC** — 趣智校园只读查询（MD5 大写后 10 位密码、公共参数、钱包/账号/一卡通/项目）；中国大学 MOOC 公开搜索（NTESSTUDYSI Cookie + courseSuggestionBean.listSimapleCourseDto.rpc）。
 
 ### 文档与调试（1）
 
 - **文档页在线调试** — 每篇文档末尾带一个 curl 式调试台：自动列出本篇出现的地址，填请求头就能在浏览器里直接发，看清状态码、耗时、字节数与回包前 4000 字；被 CORS 拦下的点「复制 curl」到终端跑。
-
-### 其他（3）
-
-- **undefined** — undefined
-- **undefined** — undefined
-- **undefined** — undefined
 
 ## 技术栈
 
@@ -102,25 +102,35 @@ python relay_server.py    # 境外 IP 中转
 
 ## 协议文档
 
-- [狐友协议（三套签名 · 读接口 · 发帖评论 · 曝光埋点）](docs/%E5%8D%8F%E8%AE%AE%E6%96%87%E6%A1%A3/01-%E7%8B%90%E5%8F%8B.md)
-- [学习通协议（7.0.x · AES 登录 · 公共参数 · 视频上报）](docs/%E5%8D%8F%E8%AE%AE%E6%96%87%E6%A1%A3/02-%E5%AD%A6%E4%B9%A0%E9%80%9A.md)
-- [闪动校园协议（登录 · 跑步提交 · 两层结论）](docs/%E5%8D%8F%E8%AE%AE%E6%96%87%E6%A1%A3/03-%E9%97%AA%E5%8A%A8%E6%A0%A1%E5%9B%AD.md)
-- [完美校园协议（水电费 · 三层信封 · 无签名）](docs/%E5%8D%8F%E8%AE%AE%E6%96%87%E6%A1%A3/04-%E5%AE%8C%E7%BE%8E%E6%A0%A1%E5%9B%AD.md)
-- [胖乖生活协议（1.143.1 · 设备绑定 · 开锁指令）](docs/%E5%8D%8F%E8%AE%AE%E6%96%87%E6%A1%A3/05-%E8%83%96%E4%B9%96%E7%94%9F%E6%B4%BB.md)
-- [教务与校园 AI 协议（正方教务 · 图书馆 · Dify · 全校空闲教室）](docs/%E5%8D%8F%E8%AE%AE%E6%96%87%E6%A1%A3/06-%E6%95%99%E5%8A%A1%E4%B8%8E%E6%A0%A1%E5%9B%ADAI.md)
-- [QQ 机器人与校园资讯（面板接口 · 插件路由）](docs/%E5%8D%8F%E8%AE%AE%E6%96%87%E6%A1%A3/07-QQ%E6%9C%BA%E5%99%A8%E4%BA%BA%E4%B8%8E%E6%A0%A1%E5%9B%AD%E8%B5%84%E8%AE%AF.md)
-- [跨平台通用约定（抓包 · 证书 · 错误码 · 复现顺序）](docs/%E5%8D%8F%E8%AE%AE%E6%96%87%E6%A1%A3/08-%E8%B7%A8%E5%B9%B3%E5%8F%B0%E9%80%9A%E7%94%A8%E7%BA%A6%E5%AE%9A.md)
-- [题库文件格式（tiku.bank/1 · 字段表 · 判分规则 · 最小示例）](docs/%E5%8D%8F%E8%AE%AE%E6%96%87%E6%A1%A3/09-%E9%A2%98%E5%BA%93%E6%A0%BC%E5%BC%8F.md)
-- [在线学习平台协议（智慧树 · 雨课堂 · U校园 · iTEST SSO 只读）](docs/%E5%8D%8F%E8%AE%AE%E6%96%87%E6%A1%A3/10-%E5%9C%A8%E7%BA%BF%E5%AD%A6%E4%B9%A0%E5%B9%B3%E5%8F%B0.md)
-- [工大信息聚合检索协议（校内栏目 · 必应 · 公众号 · 校园墙）](docs/%E5%8D%8F%E8%AE%AE%E6%96%87%E6%A1%A3/11-%E5%B7%A5%E5%A4%A7%E4%BF%A1%E6%81%AF%E8%81%9A%E5%90%88%E6%A3%80%E7%B4%A2.md)
-- [社交平台与校园 App 接口（B 站接口合集 · 校园墙怎么摸 · 差分验签）](docs/%E5%8D%8F%E8%AE%AE%E6%96%87%E6%A1%A3/12-%E7%A4%BE%E4%BA%A4%E5%B9%B3%E5%8F%B0%E4%B8%8E%E6%A0%A1%E5%9B%ADApp%E6%8E%A5%E5%8F%A3.md)
+- [全平台协议文档库 · 索引](docs/%E5%8D%8F%E8%AE%AE%E6%96%87%E6%A1%A3/README.md)
+- [01 狐友协议（三套签名 · 读接口 · 发帖评论 · 曝光埋点）](docs/%E5%8D%8F%E8%AE%AE%E6%96%87%E6%A1%A3/01-%E7%8B%90%E5%8F%8B.md)
+- [02 学习通协议（7.0.x · AES 登录 · 公共参数 · 视频上报）](docs/%E5%8D%8F%E8%AE%AE%E6%96%87%E6%A1%A3/02-%E5%AD%A6%E4%B9%A0%E9%80%9A.md)
+- [03 闪动校园协议（登录 · 跑步提交 · 两层结论）](docs/%E5%8D%8F%E8%AE%AE%E6%96%87%E6%A1%A3/03-%E9%97%AA%E5%8A%A8%E6%A0%A1%E5%9B%AD.md)
+- [04 完美校园协议（水电查询 · 度/电费 · 加密登录 · 短信验证 · 缴费边界）](docs/%E5%8D%8F%E8%AE%AE%E6%96%87%E6%A1%A3/04-%E5%AE%8C%E7%BE%8E%E6%A0%A1%E5%9B%AD.md)
+- [05 胖乖生活协议（1.143.1 · 设备绑定 · 开锁指令）](docs/%E5%8D%8F%E8%AE%AE%E6%96%87%E6%A1%A3/05-%E8%83%96%E4%B9%96%E7%94%9F%E6%B4%BB.md)
+- [06 教务与校园 AI 协议（强智 · 图书馆 · Dify · 全校空闲教室）](docs/%E5%8D%8F%E8%AE%AE%E6%96%87%E6%A1%A3/06-%E6%95%99%E5%8A%A1%E4%B8%8E%E6%A0%A1%E5%9B%ADAI.md)
+- [07 QQ 机器人与校园资讯（面板接口 · 插件路由）](docs/%E5%8D%8F%E8%AE%AE%E6%96%87%E6%A1%A3/07-QQ%E6%9C%BA%E5%99%A8%E4%BA%BA%E4%B8%8E%E6%A0%A1%E5%9B%AD%E8%B5%84%E8%AE%AF.md)
+- [08 跨平台通用约定（抓包 · 证书 · 错误码 · 复现顺序）](docs/%E5%8D%8F%E8%AE%AE%E6%96%87%E6%A1%A3/08-%E8%B7%A8%E5%B9%B3%E5%8F%B0%E9%80%9A%E7%94%A8%E7%BA%A6%E5%AE%9A.md)
+- [09 题库文件格式（tiku.bank/1 · 字段表 · 判分规则 · 最小示例）](docs/%E5%8D%8F%E8%AE%AE%E6%96%87%E6%A1%A3/09-%E9%A2%98%E5%BA%93%E6%A0%BC%E5%BC%8F.md)
+- [10 在线学习平台协议（智慧树 · 雨课堂 · U 校园 · iTEST）](docs/%E5%8D%8F%E8%AE%AE%E6%96%87%E6%A1%A3/10-%E5%9C%A8%E7%BA%BF%E5%AD%A6%E4%B9%A0%E5%B9%B3%E5%8F%B0.md)
+- [11 工大信息聚合检索协议（校内栏目 · 必应 · 公众号 · 校园墙）](docs/%E5%8D%8F%E8%AE%AE%E6%96%87%E6%A1%A3/11-%E5%B7%A5%E5%A4%A7%E4%BF%A1%E6%81%AF%E8%81%9A%E5%90%88%E6%A3%80%E7%B4%A2.md)
+- [12 社交平台与校园 App 接口（B 站接口合集 · 校园墙怎么摸 · 差分验签）](docs/%E5%8D%8F%E8%AE%AE%E6%96%87%E6%A1%A3/12-%E7%A4%BE%E4%BA%A4%E5%B9%B3%E5%8F%B0%E4%B8%8E%E6%A0%A1%E5%9B%ADApp%E6%8E%A5%E5%8F%A3.md)
 - [U 校园 · 单平台深挖](docs/%E5%8D%8F%E8%AE%AE%E6%96%87%E6%A1%A3/13-U%E6%A0%A1%E5%9B%AD.md)
 - [U 校园 · 实测抓包记录](docs/%E5%8D%8F%E8%AE%AE%E6%96%87%E6%A1%A3/14-U%E6%A0%A1%E5%9B%AD%E5%AE%9E%E6%B5%8B%E6%8A%93%E5%8C%85.md)
-- [校内网页与场馆预约（学工四页 · 教务模块码 · 超星收件箱与场馆）](docs/%E5%8D%8F%E8%AE%AE%E6%96%87%E6%A1%A3/15-%E6%A0%A1%E5%86%85%E7%BD%91%E9%A1%B5%E4%B8%8E%E5%9C%BA%E9%A6%86%E9%A2%84%E7%BA%A6.md)
+- [15 校内网页与场馆预约（学工四页 · 教务模块码 · 超星收件箱与场馆）](docs/%E5%8D%8F%E8%AE%AE%E6%96%87%E6%A1%A3/15-%E6%A0%A1%E5%86%85%E7%BD%91%E9%A1%B5%E4%B8%8E%E5%9C%BA%E9%A6%86%E9%A2%84%E7%BA%A6.md)
 - [学工系统 · 违纪处分查询（xgxt wjcf）](docs/%E5%8D%8F%E8%AE%AE%E6%96%87%E6%A1%A3/16-%E5%AD%A6%E5%B7%A5%E8%BF%9D%E7%BA%AA%E5%A4%84%E5%88%86.md)
 - [学工系统 · 请假记录与角色切换（xgxt xsqjapp）](docs/%E5%8D%8F%E8%AE%AE%E6%96%87%E6%A1%A3/17-%E5%AD%A6%E5%B7%A5%E8%AF%B7%E5%81%87%E4%B8%8E%E8%A7%92%E8%89%B2%E5%88%87%E6%8D%A2.md)
 - [学工系统 · 节假日离校与荣誉称号（xgxt jjrlfxapp / rychapp）](docs/%E5%8D%8F%E8%AE%AE%E6%96%87%E6%A1%A3/18-%E5%AD%A6%E5%B7%A5%E8%8A%82%E5%81%87%E6%97%A5%E7%A6%BB%E6%A0%A1%E4%B8%8E%E8%8D%A3%E8%AA%89%E7%A7%B0%E5%8F%B7.md)
 - [快递物流与取件码（kuaidi100 · 本机取件码 · 短信识别 · 外卖）](docs/%E5%8D%8F%E8%AE%AE%E6%96%87%E6%A1%A3/19-%E5%BF%AB%E9%80%92%E7%89%A9%E6%B5%81%E4%B8%8E%E5%8F%96%E4%BB%B6%E7%A0%81.md)
+- [20 工大体质监测协议（体测 H5 登录 · 图形验证码 · Cookie 查分）](docs/%E5%8D%8F%E8%AE%AE%E6%96%87%E6%A1%A3/20-%E5%B7%A5%E5%A4%A7%E4%BD%93%E8%B4%A8%E7%9B%91%E6%B5%8B.md)
+- [21 趣智校园协议（热水/直饮水余额只读 · 账号/一卡通）](docs/%E5%8D%8F%E8%AE%AE%E6%96%87%E6%A1%A3/21-%E8%B6%A3%E6%99%BA%E6%A0%A1%E5%9B%AD.md)
+- [22 中国大学 MOOC 公开搜索协议（搜索页 Cookie · 课程联想）](docs/%E5%8D%8F%E8%AE%AE%E6%96%87%E6%A1%A3/22-%E4%B8%AD%E5%9B%BD%E5%A4%A7%E5%AD%A6MOOC%E5%85%AC%E5%BC%80%E6%90%9C%E7%B4%A2.md)
+- [20 微信小程序抓包 · 抓包附录索引](docs/%E5%8D%8F%E8%AE%AE%E6%96%87%E6%A1%A3/20-%E5%BE%AE%E4%BF%A1%E5%B0%8F%E7%A8%8B%E5%BA%8F%E6%8A%93%E5%8C%85/README.md)
+- [抓包附录 01 · PC 微信 Proxifier + mitmproxy](docs/%E5%8D%8F%E8%AE%AE%E6%96%87%E6%A1%A3/20-%E5%BE%AE%E4%BF%A1%E5%B0%8F%E7%A8%8B%E5%BA%8F%E6%8A%93%E5%8C%85/01-PC%E5%BE%AE%E4%BF%A1-Proxifier-mitmproxy.md)
+- [抓包附录 02 · Android 系统 CA 与 Frida](docs/%E5%8D%8F%E8%AE%AE%E6%96%87%E6%A1%A3/20-%E5%BE%AE%E4%BF%A1%E5%B0%8F%E7%A8%8B%E5%BA%8F%E6%8A%93%E5%8C%85/02-Android-%E7%B3%BB%E7%BB%9FCA%E4%B8%8EFrida.md)
+- [抓包附录 03 · 小程序包解包定位接口](docs/%E5%8D%8F%E8%AE%AE%E6%96%87%E6%A1%A3/20-%E5%BE%AE%E4%BF%A1%E5%B0%8F%E7%A8%8B%E5%BA%8F%E6%8A%93%E5%8C%85/03-%E5%B0%8F%E7%A8%8B%E5%BA%8F%E5%8C%85%E8%A7%A3%E5%8C%85%E5%AE%9A%E4%BD%8D%E6%8E%A5%E5%8F%A3.md)
+- [抓包附录 04 · 流量判别与接口整理](docs/%E5%8D%8F%E8%AE%AE%E6%96%87%E6%A1%A3/20-%E5%BE%AE%E4%BF%A1%E5%B0%8F%E7%A8%8B%E5%BA%8F%E6%8A%93%E5%8C%85/04-%E6%B5%81%E9%87%8F%E5%88%A4%E5%88%AB%E4%B8%8E%E6%8E%A5%E5%8F%A3%E6%95%B4%E7%90%86.md)
+- [抓包附录 05 · 合规与常见问题](docs/%E5%8D%8F%E8%AE%AE%E6%96%87%E6%A1%A3/20-%E5%BE%AE%E4%BF%A1%E5%B0%8F%E7%A8%8B%E5%BA%8F%E6%8A%93%E5%8C%85/05-%E5%90%88%E8%A7%84%E4%B8%8E%E5%B8%B8%E8%A7%81%E9%97%AE%E9%A2%98.md)
 
 ## 参考项目
 
@@ -129,6 +139,9 @@ python relay_server.py    # 境外 IP 中转
 本项目在设计与实现过程中参考了以下开源项目与技术资料：
 
 - [闪动校园 8.6.8 社区实现](https://github.com/windyxyz/shandong_school-8.6.8) — windyxyz/shandong_school-8.6.8
+- [fuqiuluo/wanxiao-campus](https://github.com/fuqiuluo/wanxiao-campus) — 完美校园新版加密与登录协议参考（静态对照，未直接复用代码）
+- [yehu-imei/linyu](https://github.com/yehu-imei/linyu) — 趣智校园公开协议参考
+- [ginnnnnncc/GinsMooc](https://github.com/ginnnnnncc/GinsMooc) — MOOC 协议资料参考（未接入自动答题）
 
 感谢原作者的公开工作。
 
@@ -144,6 +157,10 @@ python relay_server.py    # 境外 IP 中转
 - [狐友账号与护照签名入口](https://api.passport.sohu.com)
 - [狐友内容接口（圈子 / 帖子）](https://h5-ol.sns.sohu.com)
 - [open-meteo 天气接口（插件侧校园资讯，无需 key）](https://api.open-meteo.com/v1/forecast)
+- [完美校园新版智能水电（AES）](https://xqh5.17wanxiao.com/smartWaterAndElectricityService/SWAEEncryptServlet)
+- [工大体质监测 H5 接口](https://tzjc.haut.edu.cn/bdlp_h5_fitness_test/public/index.php)
+- [趣智校园接口](https://v3-api.china-qzxy.cn)
+- [中国大学 MOOC](https://www.icourse163.org)
 
 ## 关于 Vibe Coding
 
@@ -153,7 +170,7 @@ python relay_server.py    # 境外 IP 中转
 
 ## 现状与已知不足
 
-最新补充：iTEST 已打通 SSO 登录、换票与只读概览（明细/答题未做）；教务新增全校空闲教室查询（字段与节次编码待真号复核）；快递物流补短信识别取件码/出库码/快递单号与外卖短信字段规则，并明确美团/饿了么/京东外卖无免登录公开跟踪接口。 最新补充：新增第 19 篇《快递物流与取件码》，记录快递 100 查询参数、成功判据、失败分类与 ExpressProtocol 实现，以及本机取件码 / 出库码的字段、转义、去重和丢弃规则；文档库扩到 19 篇（含学工违纪、请假与角色切换、节假日离校与荣誉称号）。 四平台均有单测；胖乖发码、登录、店铺实测通，开锁只确认路径；闪动与学习通只给签名与构造器，提交类未做；境外 IP 还需国内中转。
+最新补充（2026-12-18）：新增第 20–22 篇《工大体质监测》《趣智校园》《中国大学 MOOC 公开搜索》；更新 04 完美校园的新版加密服务、登录/短信验证、电量单位与缴费边界，并清理 U 校园旧样本中的实例/课程/openId/媒体哈希标识。旧版只读查询与四平台已有单测；完美校园登录/缴费、趣智校园、体测密码登录尚未真号端到端验证，原文均已标明。
 
 ## 交流
 
